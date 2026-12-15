@@ -1,0 +1,33 @@
+# Python / ML
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.pt
+*.onnx
+runs/
+datasets/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+
+# Flutter
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Secrets & Environment
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+client_secret*.json
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
