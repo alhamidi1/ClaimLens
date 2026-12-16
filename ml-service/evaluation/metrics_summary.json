@@ -1,0 +1,66 @@
+{
+  "dataset": "shawnmichael/CarDD",
+  "classes": [
+    "dent",
+    "scratch",
+    "crack",
+    "glass_shatter",
+    "lamp_broken",
+    "tire_flat"
+  ],
+  "device": "mps",
+  "epochs_per_model": 5,
+  "imgsz": 640,
+  "sanity_1epoch_seconds": 199.0,
+  "winner": "yolov8n_cardd",
+  "models": {
+    "yolov8n": {
+      "model_tag": "yolov8n_cardd",
+      "base_weights": "yolov8n.pt",
+      "epochs": 5,
+      "imgsz": 640,
+      "device": "mps",
+      "train_time_seconds": 790.3,
+      "mAP50": 0.5943,
+      "mAP50_95": 0.4452,
+      "precision": 0.6533,
+      "recall": 0.5558,
+      "f1": 0.6006,
+      "per_class_ap50": {
+        "dent": 0.4393,
+        "scratch": 0.4172,
+        "crack": 0.1873,
+        "glass_shatter": 0.9465,
+        "lamp_broken": 0.6916,
+        "tire_flat": 0.884
+      },
+      "weight_size_mb": 6.18,
+      "avg_inference_latency_ms": 40.93,
+      "best_weights_path": "/Users/abdullah/LifeOS/04 Building & Ventures/University/Deep-Learning-Final-Project-ClaimLens/ml-service/runs/detect/yolov8n_cardd/weights/best.pt"
+    },
+    "yolov8s": {
+      "model_tag": "yolov8s_cardd",
+      "base_weights": "yolov8s.pt",
+      "epochs": 5,
+      "imgsz": 640,
+      "device": "mps",
+      "train_time_seconds": 1870.3,
+      "mAP50": 0.5969,
+      "mAP50_95": 0.4401,
+      "precision": 0.5893,
+      "recall": 0.6066,
+      "f1": 0.5979,
+      "per_class_ap50": {
+        "dent": 0.4225,
+        "scratch": 0.4425,
+        "crack": 0.1996,
+        "glass_shatter": 0.9578,
+        "lamp_broken": 0.6606,
+        "tire_flat": 0.8986
+      },
+      "weight_size_mb": 21.46,
+      "avg_inference_latency_ms": 48.25,
+      "best_weights_path": "/Users/abdullah/LifeOS/04 Building & Ventures/University/Deep-Learning-Final-Project-ClaimLens/ml-service/runs/detect/yolov8s_cardd/weights/best.pt"
+    }
+  }
+}

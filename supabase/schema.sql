@@ -216,3 +216,58 @@ create policy "Managers can verify or override detections"
 -- Storage Bucket Reminder:
 -- In Supabase Dashboard -> Storage, create a bucket named: inspection-photos
 -- ============================================================================
+
+-- Prevent non-managers from escalating their own role
+create or replace function public.prevent_role_escalation()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.role is distinct from old.role
+     and current_user not in ('postgres', 'supabase_admin')
+     and not public.is_manager() then
+    raise exception 'Only managers or admins can change user roles';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists trg_prevent_role_escalation on public.profiles;
+create trigger trg_prevent_role_escalation
+  before update on public.profiles
+  for each row execute procedure public.prevent_role_escalation();
+
+-- Storage RLS policies for inspection-photos bucket
+insert into storage.buckets (id, name, public)
+values ('inspection-photos', 'inspection-photos', false)
+on conflict (id) do nothing;
+
+drop policy if exists "Authenticated users can upload inspection photos" on storage.objects;
+create policy "Authenticated users can upload inspection photos"
+  on storage.objects for insert
+  to authenticated
+  with check (bucket_id = 'inspection-photos');
+
+drop policy if exists "Authenticated users can read inspection photos" on storage.objects;
+create policy "Authenticated users can read inspection photos"
+  on storage.objects for select
+  to authenticated
+  using (bucket_id = 'inspection-photos');
+
+drop policy if exists "Authenticated users can update own inspection photos" on storage.objects;
+create policy "Authenticated users can update own inspection photos"
+  on storage.objects for update
+  to authenticated
+  using (bucket_id = 'inspection-photos' and owner = auth.uid());
+
+-- Seed 5 Indonesian SMB rental vehicles
+insert into public.vehicles (plate_number, brand, model, year, color, is_active)
+values
+  ('B 1248 KLA', 'Toyota', 'Avanza', 2023, 'Silver Metallic', true),
+  ('AB 1892 CD', 'Honda', 'Brio RS', 2024, 'Phoenix Orange', true),
+  ('B 9031 XTR', 'Mitsubishi', 'Xpander Cross', 2023, 'Quartz White', true),
+  ('D 4421 ZQ', 'Suzuki', 'Ertiga Hybrid', 2022, 'Magma Gray', true),
+  ('AB 7710 MN', 'Toyota', 'Innova Zenix', 2024, 'Attitude Black', true)
+on conflict (plate_number) do nothing;
